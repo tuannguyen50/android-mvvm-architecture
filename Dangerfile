@@ -1,9 +1,9 @@
 # 1. Pull request hygiene checks
-# - Check for Work In Progress (WIP) status
+# - Check for work in progress (WIP) status
 # If the contributor tagged it with [WIP], I will post a gentle warning so reviewers know it's not
 # ready yet.
 if github.pr_title.include?("[WIP]") || github.pr_title.downcase.start_with?("wip:")
-  warn("This pull request is marked as Work in Progress (WIP) and is not ready for a final " \
+  warn("This pull request is marked as work in progress (WIP) and is not ready for a final " \
   "review.")
 end
 
@@ -135,7 +135,7 @@ else
   "(e.g., \"./gradlew test\") ran successfully before Danger.")
 end
 
-# 4. Compiler Warnings Section (Log Parsing)
+# 4. Compiler warnings section (log parsing)
 log_file_path = "build_output.log"
 
 if File.exist?(log_file_path)
@@ -145,7 +145,7 @@ if File.exist?(log_file_path)
   File.foreach(log_file_path) do |line|
     clean_line = line.strip
 
-    # Regex to capture Kotlin Compiler Warnings (e.g., w: /path/to/File.kt: (10, 5): message).
+    # Regex to capture Kotlin compiler warnings (e.g., w: /path/to/File.kt: (10, 5): message).
     if line =~ /^w:\s+(.+?):\s*\((\d+),\s*\d+\):\s*(.+)$/
       file_path = $1
       line_number = $2.to_i
@@ -158,7 +158,7 @@ if File.exist?(log_file_path)
       # Comment directly onto the specific line of code on the pull Request.
       warn("**Kotlin Compiler Warning:** #{message}", file: relative_file, line: line_number)
 
-    # Regex to capture Java Compiler Warnings (e.g., /path/to/File.java:15: warning: message).
+    # Regex to capture Java compiler warnings (e.g., /path/to/File.java:15: warning: message).
     elsif line =~ /^(.+?):(\d+):\s*warning:\s*(.+)$/
       file_path = $1
       line_number = $2.to_i
