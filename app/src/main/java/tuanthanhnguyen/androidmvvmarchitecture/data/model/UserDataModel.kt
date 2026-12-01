@@ -21,5 +21,6 @@ package tuanthanhnguyen.androidmvvmarchitecture.data.model
 class UserDataModel(
     val id: String,
     val username: String,
-    val name: String
+    val name: String,
+    val userLinksDataModel: UserLinksDataModel
 )

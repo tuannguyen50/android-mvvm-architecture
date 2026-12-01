@@ -34,7 +34,9 @@ import tuanthanhnguyen.androidmvvmarchitecture.util.scheduler.SchedulerProvider
 
 class PhotosAdapter(
     schedulerProvider: SchedulerProvider,
-    private val retryListener: RetryListener
+    private val retryListener: RetryListener,
+    private val baseUnsplashUrl: String,
+    private val utmParams: String
 ) : DataBoundListCustomAdapter<Any, ViewDataBinding>(
     schedulerProvider = schedulerProvider,
     diffCallback = object : DiffUtil.ItemCallback<Any>() {
@@ -83,6 +85,8 @@ class PhotosAdapter(
         when (binding) {
             is ItemPhotoBinding -> {
                 if (item is PhotoModel) {
+                    binding.baseUnsplashUrl = baseUnsplashUrl
+                    binding.utmParams = utmParams
                     binding.photoModel = item
                 }
             }

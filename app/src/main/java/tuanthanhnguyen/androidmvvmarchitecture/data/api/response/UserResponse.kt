@@ -18,8 +18,11 @@
 
 package tuanthanhnguyen.androidmvvmarchitecture.data.api.response
 
+import com.google.gson.annotations.SerializedName
+
 class UserResponse(
     val id: String,
     val username: String,
-    val name: String
+    val name: String,
+    @SerializedName("links") val userLinksResponse: UserLinksResponse
 )

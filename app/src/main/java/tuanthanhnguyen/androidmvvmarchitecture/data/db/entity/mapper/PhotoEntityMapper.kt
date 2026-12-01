@@ -22,7 +22,6 @@ import tuanthanhnguyen.androidmvvmarchitecture.data.db.entity.PhotoEntity
 import tuanthanhnguyen.androidmvvmarchitecture.data.db.entity.PhotoEntityWithUserEntity
 import tuanthanhnguyen.androidmvvmarchitecture.data.db.entity.UserEntity
 import tuanthanhnguyen.androidmvvmarchitecture.data.model.PhotoDataModel
-import tuanthanhnguyen.androidmvvmarchitecture.util.date.DateUtil
 
 object PhotoEntityMapper {
 

@@ -24,6 +24,13 @@ import tuanthanhnguyen.androidmvvmarchitecture.data.model.UserDataModel
 object UserResponseMapper {
 
     fun userResponseToUserDataModel(userResponse: UserResponse): UserDataModel {
-        return UserDataModel(userResponse.id, userResponse.username, userResponse.name)
+        return UserDataModel(
+            userResponse.id,
+            userResponse.username,
+            userResponse.name,
+            UserLinksResponseMapper.userLinksResponseToUserLinksDataModel(
+                userResponse.userLinksResponse
+            )
+        )
     }
 }
