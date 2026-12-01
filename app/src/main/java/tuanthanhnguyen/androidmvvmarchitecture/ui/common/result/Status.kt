@@ -19,5 +19,6 @@
 package tuanthanhnguyen.androidmvvmarchitecture.ui.common.result
 
 enum class Status {
+
     SUCCESS, ERROR, LOADING
 }

@@ -24,6 +24,13 @@ import tuanthanhnguyen.androidmvvmarchitecture.ui.model.UserModel
 object UserModelMapper {
 
     fun userDataModelToUserModel(userDataModel: UserDataModel): UserModel {
-        return UserModel(userDataModel.id, userDataModel.username, userDataModel.name)
+        return UserModel(
+            userDataModel.id,
+            userDataModel.username,
+            userDataModel.name,
+            UserLinksModelMapper.userLinksDataModelToUserLinksModel(
+                userDataModel.userLinksDataModel
+            )
+        )
     }
 }

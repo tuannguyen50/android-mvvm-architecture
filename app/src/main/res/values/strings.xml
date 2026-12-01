@@ -20,4 +20,5 @@
     <string name="app_name">AndroidMVVMArchitecture</string>
     <string name="item_load_more_button_retry">Retry</string>
     <string name="item_load_more_unknown_error">Unknown Error</string>
+    <string name="user_attribution"><![CDATA[Photo by <a href="%1$s">%2$s</a> on <a href="%3$s">Unsplash</a>]]></string>
 </resources>

@@ -28,7 +28,7 @@ end
 # It's a quick heads-up if a pull request is aiming straight for production branches like "main"
 # or "master".
 if github.branch_for_base == "main" || github.branch_for_base == "master"
-  message("This Pull Request is targeting the primary production branch " \
+  message("This pull request is targeting the primary production branch " \
   "(`#{github.branch_for_base}`). Please ensure it has been thoroughly tested.")
 end
 
@@ -155,7 +155,7 @@ if File.exist?(log_file_path)
       # app/src/...).
       relative_file = file_path.sub("#{current_dir}/", "")
 
-      # Comment directly onto the specific line of code on the Pull Request.
+      # Comment directly onto the specific line of code on the pull Request.
       warn("**Kotlin Compiler Warning:** #{message}", file: relative_file, line: line_number)
 
     # Regex to capture Java Compiler Warnings (e.g., /path/to/File.java:15: warning: message).

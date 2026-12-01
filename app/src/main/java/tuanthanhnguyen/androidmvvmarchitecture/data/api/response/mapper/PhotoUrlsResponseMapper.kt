@@ -23,7 +23,9 @@ import tuanthanhnguyen.androidmvvmarchitecture.data.model.PhotoUrlsDataModel
 
 object PhotoUrlsResponseMapper {
 
-    fun photoUrlsResponseToPhotoUrlsDataModel(photoUrlsResponse: PhotoUrlsResponse): PhotoUrlsDataModel {
+    fun photoUrlsResponseToPhotoUrlsDataModel(
+        photoUrlsResponse: PhotoUrlsResponse
+    ): PhotoUrlsDataModel {
         return PhotoUrlsDataModel(
             photoUrlsResponse.raw,
             photoUrlsResponse.full,

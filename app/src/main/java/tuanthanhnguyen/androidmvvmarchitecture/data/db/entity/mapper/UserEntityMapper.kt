@@ -24,10 +24,24 @@ import tuanthanhnguyen.androidmvvmarchitecture.data.model.UserDataModel
 object UserEntityMapper {
 
     fun userDataModelToUserEntity(userDataModel: UserDataModel): UserEntity {
-        return UserEntity(userDataModel.id, userDataModel.username, userDataModel.name)
+        return UserEntity(
+            userDataModel.id,
+            userDataModel.username,
+            userDataModel.name,
+            UserLinksEmbeddedMapper.userLinksDataModelToUserLinksEmbedded(
+                userDataModel.userLinksDataModel
+            )
+        )
     }
 
     fun userEntityToUserDataModel(userEntity: UserEntity): UserDataModel {
-        return UserDataModel(userEntity.id, userEntity.username, userEntity.name)
+        return UserDataModel(
+            userEntity.id,
+            userEntity.username,
+            userEntity.name,
+            UserLinksEmbeddedMapper.userLinksEmbeddedToUserLinksDataModel(
+                userEntity.userLinksEmbedded
+            )
+        )
     }
 }

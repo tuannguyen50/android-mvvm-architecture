@@ -94,13 +94,18 @@ class PhotosFragment : DaggerFragment() {
     }
 
     private fun initRecyclerView() {
+        val appName = getString(R.string.app_name)
+        val baseUnsplashUrl = "https://unsplash.com"
+        val utmParams = "?utm_source=$appName&utm_medium=referral"
         adapter = PhotosAdapter(
             schedulerProvider,
             object : RetryListener {
                 override fun retry() {
                     photosViewModel.retry()
                 }
-            }
+            },
+            baseUnsplashUrl,
+            utmParams
         )
 
         // Fix bind items for the first page then the Recycler View does not fully display the

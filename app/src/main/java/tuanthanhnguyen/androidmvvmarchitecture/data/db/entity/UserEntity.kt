@@ -18,6 +18,7 @@
 
 package tuanthanhnguyen.androidmvvmarchitecture.data.db.entity
 
+import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import tuanthanhnguyen.androidmvvmarchitecture.data.db.DatabaseConfig
@@ -26,5 +27,6 @@ import tuanthanhnguyen.androidmvvmarchitecture.data.db.DatabaseConfig
 data class UserEntity(
     @PrimaryKey val id: String,
     val username: String,
-    val name: String
+    val name: String,
+    @Embedded(prefix = "link_") val userLinksEmbedded: UserLinksEmbedded
 )
