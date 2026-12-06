@@ -1,7 +1,7 @@
 name: Android code verification and Danger
 
 on:
-  pull_request_target:
+  pull_request:
     branches: [ master, develop ]
     types: [ opened, synchronize, reopened, edited, ready_for_review ]
 
@@ -18,8 +18,6 @@ jobs:
       - name: Checkout pull request code
         uses: actions/checkout@v4
         with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
       # Note: Always use single quotes (') in this file instead of double quotes (") to prevent
@@ -41,13 +39,19 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Run Android verification tasks
-        # Clean build artifacts to ensure the compiler generates fresh log outputs.
-        # Run static analysis (Lint, Detekt) and JUnit tests specifically for the Debug build
+        # - Use "set -o pipefail" so the step fails if "./gradlew" fails (instead of being masked
+        #   by "tee").
+        # - Clean build artifacts to ensure the compiler generates fresh log outputs.
+        # - Run static analysis (Lint, Detekt) and JUnit tests specifically for the Debug build
         # variant.
-        run: ./gradlew clean lintDebug detekt testDebugUnitTest --continue > build_output.log 2>&1
+        run: |
+          set -o pipefail
+          ./gradlew clean lintDebug detekt testDebugUnitTest --continue 2>&1 | tee build_output.log
 
       - name: Run Danger
+        # Run Danger even if previous verification steps fail (unless the workflow is manually
+        # cancelled) so it can still post lint/test reports to the pull request.
+        if: ${{ !cancelled() }}
         env:
           DANGER_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          bundle exec danger
+        run: bundle exec danger
