@@ -25,15 +25,14 @@ jobs:
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
-          java-version: '25'
-          cache: 'gradle'
+          distribution: "temurin"
+          java-version: "25"
+          cache: "gradle"
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '4.0.7'
-          bundler: latest
+          ruby-version: "4.0.7"
           bundler-cache: true
 
       - name: Make gradlew executable
