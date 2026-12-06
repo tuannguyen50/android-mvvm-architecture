@@ -22,17 +22,19 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
+      # Note: Always use single quotes (') in this file instead of double quotes (") to prevent
+      # startup failures.
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
-          distribution: "temurin"
-          java-version: "25"
-          cache: "gradle"
+          distribution: 'temurin'
+          java-version: '25'
+          cache: 'gradle'
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0.7"
+          ruby-version: '4.0.7'
           bundler-cache: true
 
       - name: Make gradlew executable
