@@ -24,6 +24,5 @@ naming:
   active: true
   ClassNaming:
     active: true
-    # Original pattern: '[A-Z][a-zA-Z0-9]*'
-    # Updated pattern: Allows letters, numbers, and underscores (_)
-    classPattern: '[A-Z][a-zA-Z0-9_]*'
+    # The default classPattern is "[A-Z][a-zA-Z0-9]*" with "_" added to it.
+    classPattern: "[A-Z][a-zA-Z0-9_]*"
